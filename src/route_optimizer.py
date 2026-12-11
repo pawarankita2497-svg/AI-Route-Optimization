@@ -1,35 +1,51 @@
-DISTANCES = {
-    ("A", "B"): 10,
-    ("A", "C"): 15,
-    ("B", "C"): 35
+# Route Optimization using Dijkstra's Algorithm
+
+locations = ["A", "B", "C"]
+
+# Distance between delivery locations (km)
+graph = {
+    "A": {"B": 5, "C": 15},
+    "B": {"A": 5, "C": 10},
+    "C": {"A": 15, "B": 10}
 }
 
-def get_distance(a, b):
-    return DISTANCES.get(
-        (a, b),
-        DISTANCES.get((b, a), float("inf"))
-    )
 
 def optimize_route(start, destination):
-    locations = ["A", "B", "C"]
+    distances = {location: float("inf") for location in locations}
+    previous = {location: None for location in locations}
+    unvisited = set(locations)
 
-    possible_routes = [[start, destination]]
+    distances[start] = 0
 
-    for location in locations:
-        if location != start and location != destination:
-            possible_routes.append([start, location, destination])
+    while unvisited:
+        current = min(unvisited, key=lambda loc: distances[loc])
 
-    best_route = min(
-        possible_routes,
-        key=lambda route: sum(
-            get_distance(route[i], route[i + 1])
-            for i in range(len(route) - 1)
-        )
-    )
+        if distances[current] == float("inf"):
+            break
 
-    total_distance = sum(
-        get_distance(best_route[i], best_route[i + 1])
-        for i in range(len(best_route) - 1)
-    )
+        unvisited.remove(current)
 
-    return best_route, total_distance
+        if current == destination:
+            break
+
+        for neighbor, distance in graph[current].items():
+            if neighbor in unvisited:
+                new_distance = distances[current] + distance
+
+                if new_distance < distances[neighbor]:
+                    distances[neighbor] = new_distance
+                    previous[neighbor] = current
+
+    if distances[destination] == float("inf"):
+        return [], float("inf")
+
+    route = []
+    current = destination
+
+    while current is not None:
+        route.append(current)
+        current = previous[current]
+
+    route.reverse()
+
+    return route, distances[destination]
