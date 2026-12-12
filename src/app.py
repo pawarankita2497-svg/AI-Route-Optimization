@@ -57,10 +57,22 @@ st.divider()
 # Sidebar
 st.sidebar.header("Delivery Details")
 
-locations = ["Location A", "Location B", "Location C"]
-start_location = st.sidebar.selectbox("Starting Location", locations)
-destination = st.sidebar.selectbox("Destination", locations)
+locations = [
+    "CSMT",
+    "Mulund",
+    "Thane",
+    "Ghatkopar",
+    "Vikhroli",
+    "Diva"
+]
 
+start_location = st.sidebar.selectbox(
+    "Starting Location", locations
+)
+
+destination = st.sidebar.selectbox(
+    "Destination", locations
+)
 # Route optimization section
 st.header("📍 Route Optimization")
 
@@ -202,15 +214,18 @@ if st.button("Predict Delivery Failure"):
 
 st.header("🗺️ Delivery Location Map")
 
+# Real Mumbai location coordinates
 locations_map = {
-    "A": [19.0760, 72.8777],
-    "B": [19.0896, 72.8656],
-    "C": [19.1136, 72.8697]
+    "CSMT": [18.9398, 72.8355],
+    "Mulund": [19.1726, 72.9565],
+    "Thane": [19.1860, 72.9750],
+    "Ghatkopar": [19.0865, 72.9081],
+    "Vikhroli": [19.1111, 72.9281],
+    "Diva": [19.1867, 73.0419]
 }
-
 delivery_map = folium.Map(
-    location=[19.089, 72.870],
-    zoom_start=13
+    location=[19.12, 72.94],
+    zoom_start=11
 )
 
 # Add all location markers
