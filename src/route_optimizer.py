@@ -1,24 +1,90 @@
 # Route Optimization using Dijkstra's Algorithm
 
-locations = ["A", "B", "C"]
+locations = [
+    "CSMT",
+    "Mulund",
+    "Thane",
+    "Ghatkopar",
+    "Vikhroli",
+    "Diva"
+]
 
-# Distance between delivery locations (km)
+# Approximate demonstration distances in km.
+# OSRM will calculate the actual road route separately.
+
 graph = {
-    "A": {"B": 5, "C": 15},
-    "B": {"A": 5, "C": 10},
-    "C": {"A": 15, "B": 10}
+    "CSMT": {
+        "Mulund": 30,
+        "Thane": 34,
+        "Ghatkopar": 18,
+        "Vikhroli": 24,
+        "Diva": 45
+    },
+
+    "Mulund": {
+        "CSMT": 30,
+        "Thane": 5,
+        "Ghatkopar": 16,
+        "Vikhroli": 10,
+        "Diva": 17
+    },
+
+    "Thane": {
+        "CSMT": 34,
+        "Mulund": 5,
+        "Ghatkopar": 20,
+        "Vikhroli": 14,
+        "Diva": 12
+    },
+
+    "Ghatkopar": {
+        "CSMT": 18,
+        "Mulund": 16,
+        "Thane": 20,
+        "Vikhroli": 8,
+        "Diva": 32
+    },
+
+    "Vikhroli": {
+        "CSMT": 24,
+        "Mulund": 10,
+        "Thane": 14,
+        "Ghatkopar": 8,
+        "Diva": 26
+    },
+
+    "Diva": {
+        "CSMT": 45,
+        "Mulund": 17,
+        "Thane": 12,
+        "Ghatkopar": 32,
+        "Vikhroli": 26
+    }
 }
 
 
 def optimize_route(start, destination):
-    distances = {location: float("inf") for location in locations}
-    previous = {location: None for location in locations}
+
+    distances = {
+        location: float("inf")
+        for location in locations
+    }
+
+    previous = {
+        location: None
+        for location in locations
+    }
+
     unvisited = set(locations)
 
     distances[start] = 0
 
     while unvisited:
-        current = min(unvisited, key=lambda loc: distances[loc])
+
+        current = min(
+            unvisited,
+            key=lambda loc: distances[loc]
+        )
 
         if distances[current] == float("inf"):
             break
@@ -29,10 +95,13 @@ def optimize_route(start, destination):
             break
 
         for neighbor, distance in graph[current].items():
+
             if neighbor in unvisited:
+
                 new_distance = distances[current] + distance
 
                 if new_distance < distances[neighbor]:
+
                     distances[neighbor] = new_distance
                     previous[neighbor] = current
 
@@ -43,6 +112,7 @@ def optimize_route(start, destination):
     current = destination
 
     while current is not None:
+
         route.append(current)
         current = previous[current]
 
