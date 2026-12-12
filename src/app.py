@@ -80,14 +80,14 @@ if st.button("Find Best Route"):
     if start_location == destination:
         st.warning("Please select two different locations.")
     else:
-        start = start_location.replace("Location ", "")
-        end = destination.replace("Location ", "")
+        start = start_location
+        end = destination
 
         route, distance = optimize_route(start, end)
 
         st.success("Best Route Found!")
         st.write("Route:", " → ".join(route))
-        st.write("Total Distance:", distance, "km")
+        st.write("Total Distance:", distance)
         
 
 
@@ -237,8 +237,8 @@ for location, coordinates in locations_map.items():
     ).add_to(delivery_map)
 
 # Highlight optimized road route
-start = start_location.replace("Location ", "")
-end = destination.replace("Location ", "")
+start = start_location
+end = destination
 
 if start != end:
     best_route, total_distance = optimize_route(start, end)
